@@ -29,7 +29,7 @@
     body {
       background-color: var(--bg-color);
       color: var(--text-main);
-      padding: 2.5rem 1rem;
+      padding: 2rem 1rem 3rem;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -38,28 +38,49 @@
 
     .container {
       width: 100%;
-      max-width: 1100px;
+      max-width: 1120px;
     }
 
-    /* GitHub Profile Header Card */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Multi-Account Profiles Grid */
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
     .profile-card {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
       border: 1px solid var(--card-border);
       border-radius: 16px;
-      padding: 1.75rem;
-      margin-bottom: 2rem;
+      padding: 1.25rem;
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1rem;
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
-      position: relative;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .profile-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .profile-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25), 0 10px 25px -5px rgba(0, 0, 0, 0.35);
     }
 
     .profile-avatar {
-      width: 90px;
-      height: 90px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
-      border: 3px solid var(--accent);
+      border: 2.5px solid var(--accent);
       object-fit: cover;
       flex-shrink: 0;
       background-color: #0f172a;
@@ -67,26 +88,29 @@
 
     .profile-info {
       flex: 1;
+      min-width: 0;
     }
 
     .profile-name-row {
       display: flex;
       align-items: baseline;
-      gap: 0.75rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.25rem;
     }
 
     .profile-name {
-      font-size: 1.5rem;
+      font-size: 1.08rem;
       font-weight: 800;
       color: var(--text-main);
+      word-break: break-word;
     }
 
     .profile-username {
-      font-size: 0.95rem;
+      font-size: 0.84rem;
       color: var(--accent);
       text-decoration: none;
+      word-break: break-all;
     }
 
     .profile-username:hover {
@@ -95,16 +119,20 @@
 
     .profile-bio {
       color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.5;
-      margin-bottom: 0.75rem;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      margin-bottom: 0.5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .profile-meta-list {
       display: flex;
-      gap: 1.25rem;
+      gap: 0.85rem;
       flex-wrap: wrap;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
@@ -112,60 +140,97 @@
       color: var(--text-main);
     }
 
+    /* Warning Banner for Partial Errors */
+    .warning-banner {
+      background-color: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      color: #fca5a5;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+
     /* Controls Panel */
     .controls-card {
       background-color: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 12px;
-      padding: 1.25rem;
-      margin-bottom: 2rem;
+      padding: 1.15rem;
+      margin-bottom: 1.25rem;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.9rem;
     }
 
     .form-group {
       display: flex;
-      gap: 0.75rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--card-border);
     }
 
-    input[type="text"] {
+    input[type="text"],
+    select {
       flex: 1;
-      min-width: 200px;
-      padding: 0.75rem 1rem;
+      min-width: 180px;
+      padding: 0.7rem 0.95rem;
       background: #0b1120;
       border: 1px solid var(--card-border);
       border-radius: 8px;
       color: var(--text-main);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       outline: none;
       transition: border-color 0.2s;
     }
 
-    input[type="text"]:focus {
+    select {
+      flex: 0 1 auto;
+      min-width: 170px;
+      cursor: pointer;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
       border-color: var(--accent);
     }
 
     button {
-      padding: 0.75rem 1.5rem;
+      padding: 0.68rem 1.1rem;
       background-color: var(--accent);
       color: #0b1120;
       border: none;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       cursor: pointer;
-      transition: background-color 0.2s, transform 0.1s;
+      transition: background-color 0.2s, transform 0.1s, opacity 0.2s;
+      white-space: nowrap;
     }
 
-    button:hover {
+    button:hover:not(:disabled) {
       background-color: var(--accent-hover);
       color: var(--text-main);
     }
 
-    button:active {
+    button:active:not(:disabled) {
       transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: #334155;
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: #475569;
     }
 
     .filter-options {
@@ -173,9 +238,15 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.7rem;
       font-size: 0.9rem;
       color: var(--text-muted);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
     .checkbox-label {
@@ -186,11 +257,54 @@
       user-select: none;
     }
 
+    /* Account Filter Pills & Summary */
+    .toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .account-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background-color: var(--card-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+      background-color: var(--card-bg);
+    }
+
+    .pill-btn.active {
+      background-color: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+    }
+
+    .result-summary {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
     /* Projects Grid */
     .project-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+      gap: 1.25rem;
       width: 100%;
     }
 
@@ -199,7 +313,7 @@
       background-color: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 14px;
-      padding: 1.5rem;
+      padding: 1.35rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -227,7 +341,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 800;
       color: var(--accent);
       text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
@@ -235,12 +349,29 @@
     }
 
     .card-header {
-      margin-bottom: 0.75rem;
-      padding-right: 48px; /* Ruang kosong agar tidak tertimpa badge nomor */
+      margin-bottom: 0.65rem;
+      padding-right: 48px;
+    }
+
+    .card-owner {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    .card-owner img {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      object-fit: cover;
     }
 
     .card-title {
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       font-weight: 700;
       color: var(--text-main);
       word-break: break-word;
@@ -248,33 +379,39 @@
 
     .card-desc {
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       line-height: 1.5;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
       flex-grow: 1;
     }
 
     .card-meta {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
     }
 
     .tag {
       background-color: var(--tag-bg);
       color: var(--tag-text);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      padding: 0.25rem 0.6rem;
+      padding: 0.22rem 0.6rem;
       border-radius: 9999px;
+    }
+
+    .tag-muted {
+      background-color: #0f172a;
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
     }
 
     .card-actions {
       display: flex;
-      gap: 0.75rem;
-      padding-top: 1rem;
+      gap: 0.65rem;
+      padding-top: 0.9rem;
       border-top: 1px solid var(--card-border);
     }
 
@@ -283,7 +420,7 @@
       text-align: center;
       padding: 0.55rem 0.75rem;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       text-decoration: none;
       transition: opacity 0.2s;
@@ -307,7 +444,7 @@
       text-align: center;
       padding: 3rem 1rem;
       color: var(--text-muted);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       grid-column: 1 / -1;
     }
 
@@ -316,52 +453,93 @@
     }
 
     @media (max-width: 640px) {
+      body {
+        padding: 1.25rem 0.85rem 2.5rem;
+      }
       .profile-card {
-        flex-direction: column;
-        text-align: center;
-      }
-      .profile-name-row {
-        justify-content: center;
-      }
-      .profile-meta-list {
-        justify-content: center;
+        padding: 1rem;
       }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div id="profile-container"></div>
+    <section id="profiles-container" class="profiles-grid"></section>
+    <div id="warning-container"></div>
 
     <div class="controls-card">
-      <form id="user-form" class="form-group">
-        <input type="text" id="username-input" placeholder="Masukkan GitHub Username (contoh: octocat)" required />
-        <button type="submit">Ambil Proyek</button>
-      </form>
       <div class="filter-options">
-        <input type="text" id="search-input" placeholder="Cari nama aplikasi atau bahasa..." />
+        <input type="text" id="search-input" placeholder="Cari nama aplikasi, deskripsi, bahasa, atau akun..." />
+        <select id="sort-select" aria-label="Urutkan proyek">
+          <option value="updated">Urut: Terbaru Diupdate</option>
+          <option value="name">Urut: Nama (A - Z)</option>
+          <option value="stars">Urut: Bintang Terbanyak</option>
+        </select>
         <label class="checkbox-label">
           <input type="checkbox" id="pages-only-toggle" checked />
-          Hanya yang ada Live Demo (Pages)
+          Hanya yang ada Live Demo
         </label>
+        <div class="action-buttons">
+          <button type="button" id="refresh-btn" class="btn-secondary" title="Ambil data terbaru dari GitHub">
+            Segarkan
+          </button>
+          <button type="button" id="toggle-accounts-btn" class="btn-secondary" aria-expanded="false">
+            Atur Akun
+          </button>
+        </div>
       </div>
+
+      <form id="user-form" class="form-group hidden">
+        <input
+          type="text"
+          id="username-input"
+          placeholder="Pisahkan beberapa username GitHub dengan koma"
+          required
+        />
+        <button type="submit" id="submit-btn">Muat Akun</button>
+        <button type="button" id="reset-default-btn" class="btn-secondary">Reset 3 Akun Utama</button>
+      </form>
+    </div>
+
+    <div class="toolbar-row">
+      <div id="account-pills" class="account-pills"></div>
+      <div id="result-summary" class="result-summary"></div>
     </div>
 
     <main id="project-container" class="project-grid">
-      <div class="status-msg">Masukkan username GitHub di atas untuk menampilkan profil dan proyek.</div>
+      <div class="status-msg">Memuat profil dan proyek dari 3 akun GitHub...</div>
     </main>
   </div>
 
   <script>
+    // Daftar 3 akun GitHub yang otomatis dimuat saat link dibuka
+    const DEFAULT_USERS = [
+      'Fatchurohman',
+      'FaturMasrurJufri',
+      'marhamahpcgp-cmyk'
+    ];
+
+    const CACHE_TTL_MS = 10 * 60 * 1000; // Cache 10 menit untuk hemat rate limit GitHub API
+
     const userForm = document.getElementById('user-form');
     const usernameInput = document.getElementById('username-input');
+    const submitBtn = document.getElementById('submit-btn');
+    const resetDefaultBtn = document.getElementById('reset-default-btn');
+    const refreshBtn = document.getElementById('refresh-btn');
+    const toggleAccountsBtn = document.getElementById('toggle-accounts-btn');
     const searchInput = document.getElementById('search-input');
+    const sortSelect = document.getElementById('sort-select');
     const pagesOnlyToggle = document.getElementById('pages-only-toggle');
-    const profileContainer = document.getElementById('profile-container');
+    const profilesContainer = document.getElementById('profiles-container');
+    const warningContainer = document.getElementById('warning-container');
+    const accountPills = document.getElementById('account-pills');
+    const resultSummary = document.getElementById('result-summary');
     const projectContainer = document.getElementById('project-container');
 
+    let loadedProfiles = [];
     let allRepos = [];
-    let currentUsername = '';
+    let selectedAccount = 'ALL';
+    let activeRequestId = 0;
 
     const escapeHTML = (str) => {
       if (!str || typeof str !== 'string') return '';
@@ -373,164 +551,423 @@
         .replace(/'/g, '&#039;');
     };
 
-    const renderProfile = (profile) => {
-      if (!profile || typeof profile !== 'object') {
-        profileContainer.innerHTML = '';
+    const safeHttpUrl = (url) => {
+      if (!url || typeof url !== 'string') return '#';
+      const trimmed = url.trim();
+      return /^https?:\/\//i.test(trimmed) ? escapeHTML(trimmed) : '#';
+    };
+
+    const parseUsernames = (raw) => {
+      const list = Array.isArray(raw) ? raw : String(raw || '').split(/[\s,]+/);
+      const seen = new Set();
+      const result = [];
+
+      for (const item of list) {
+        const clean = String(item || '').trim().replace(/^@+/, '');
+        if (!clean) continue;
+        const key = clean.toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          result.push(clean);
+        }
+      }
+      return result;
+    };
+
+    const getDemoUrl = (repo) => {
+      const homepage = typeof repo.homepage === 'string' ? repo.homepage.trim() : '';
+      if (/^https?:\/\//i.test(homepage)) {
+        return homepage;
+      }
+      if (repo.has_pages) {
+        const owner = (repo.owner && repo.owner.login ? repo.owner.login : '').toLowerCase();
+        if (!owner) return '';
+        const isUserSite = (repo.name || '').toLowerCase() === `${owner}.github.io`;
+        return isUserSite
+          ? `https://${owner}.github.io/`
+          : `https://${owner}.github.io/${encodeURIComponent(repo.name)}/`;
+      }
+      return '';
+    };
+
+    const formatDateID = (isoString) => {
+      if (!isoString) return '';
+      const date = new Date(isoString);
+      if (Number.isNaN(date.getTime())) return '';
+      return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    };
+
+    const getCacheKey = (usernames) => {
+      return 'gh_hub_cache_v2_' + usernames.map((u) => u.toLowerCase()).sort().join(',');
+    };
+
+    const readCache = (usernames) => {
+      try {
+        const raw = sessionStorage.getItem(getCacheKey(usernames));
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || Date.now() - parsed.timestamp > CACHE_TTL_MS) {
+          sessionStorage.removeItem(getCacheKey(usernames));
+          return null;
+        }
+        return parsed.data;
+      } catch (_) {
+        return null;
+      }
+    };
+
+    const writeCache = (usernames, data) => {
+      try {
+        sessionStorage.setItem(
+          getCacheKey(usernames),
+          JSON.stringify({ timestamp: Date.now(), data })
+        );
+      } catch (_) {
+        // Abaikan jika sessionStorage penuh atau diblokir browser
+      }
+    };
+
+    const renderProfiles = () => {
+      if (!loadedProfiles.length) {
+        profilesContainer.innerHTML = '';
         return;
       }
 
-      const avatar = escapeHTML(profile.avatar_url || '');
-      const name = escapeHTML(profile.name || profile.login || 'GitHub User');
-      const login = escapeHTML(profile.login || '');
-      const bio = escapeHTML(profile.bio || 'Tidak ada deskripsi bio yang dicantumkan.');
-      const reposCount = Number(profile.public_repos) || 0;
-      const followers = Number(profile.followers) || 0;
-      const following = Number(profile.following) || 0;
+      profilesContainer.innerHTML = loadedProfiles
+        .map((profile) => {
+          const avatar = safeHttpUrl(profile.avatar_url);
+          const name = escapeHTML(profile.name || profile.login || 'GitHub User');
+          const login = escapeHTML(profile.login || '');
+          const loginKey = (profile.login || '').toLowerCase();
+          const bio = escapeHTML(profile.bio || 'Tidak ada bio yang dicantumkan.');
+          const reposCount = Number(profile.public_repos) || 0;
+          const followers = Number(profile.followers) || 0;
+          const isActive = selectedAccount === loginKey ? 'active' : '';
 
-      profileContainer.innerHTML = `
-        <header class="profile-card">
-          <img src="${avatar}" alt="${name}" class="profile-avatar" />
-          <div class="profile-info">
-            <div class="profile-name-row">
-              <h1 class="profile-name">${name}</h1>
-              <a href="https://github.com/${login}" target="_blank" rel="noopener noreferrer" class="profile-username">@${login}</a>
-            </div>
-            <p class="profile-bio">${bio}</p>
-            <div class="profile-meta-list">
-              <span class="profile-meta-item"><strong>${reposCount}</strong> Repositori Publik</span>
-              <span class="profile-meta-item"><strong>${followers}</strong> Followers</span>
-              <span class="profile-meta-item"><strong>${following}</strong> Following</span>
-            </div>
-          </div>
-        </header>
-      `;
+          return `
+            <article class="profile-card ${isActive}" data-account="${escapeHTML(loginKey)}" title="Klik untuk filter proyek milik @${login}">
+              <img src="${avatar}" alt="${name}" class="profile-avatar" loading="lazy" />
+              <div class="profile-info">
+                <div class="profile-name-row">
+                  <h2 class="profile-name">${name}</h2>
+                  <a href="https://github.com/${encodeURIComponent(profile.login || '')}" target="_blank" rel="noopener noreferrer" class="profile-username" onclick="event.stopPropagation()">@${login}</a>
+                </div>
+                <p class="profile-bio">${bio}</p>
+                <div class="profile-meta-list">
+                  <span class="profile-meta-item"><strong>${reposCount}</strong> Repo</span>
+                  <span class="profile-meta-item"><strong>${followers}</strong> Followers</span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      profilesContainer.querySelectorAll('.profile-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const target = card.getAttribute('data-account');
+          selectedAccount = selectedAccount === target ? 'ALL' : target;
+          renderProfiles();
+          renderAccountPills();
+          renderRepos();
+        });
+      });
+    };
+
+    const renderAccountPills = () => {
+      if (loadedProfiles.length <= 1) {
+        accountPills.innerHTML = '';
+        return;
+      }
+
+      const pagesOnly = pagesOnlyToggle.checked;
+      const baseRepos = pagesOnly
+        ? allRepos.filter((r) => Boolean(getDemoUrl(r)))
+        : allRepos;
+
+      const buttons = [
+        `<button type="button" class="pill-btn ${selectedAccount === 'ALL' ? 'active' : ''}" data-account="ALL">Semua Akun (${baseRepos.length})</button>`
+      ];
+
+      loadedProfiles.forEach((profile) => {
+        const login = profile.login || '';
+        const loginKey = login.toLowerCase();
+        const count = baseRepos.filter((r) => (r.owner?.login || '').toLowerCase() === loginKey).length;
+        const isActive = selectedAccount === loginKey ? 'active' : '';
+        buttons.push(
+          `<button type="button" class="pill-btn ${isActive}" data-account="${escapeHTML(loginKey)}">@${escapeHTML(login)} (${count})</button>`
+        );
+      });
+
+      accountPills.innerHTML = buttons.join('');
+
+      accountPills.querySelectorAll('.pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedAccount = btn.getAttribute('data-account') || 'ALL';
+          renderProfiles();
+          renderAccountPills();
+          renderRepos();
+        });
+      });
     };
 
     const renderRepos = () => {
       if (!Array.isArray(allRepos) || allRepos.length === 0) {
+        resultSummary.textContent = '';
         projectContainer.innerHTML = '<div class="status-msg">Tidak ada repositori ditemukan.</div>';
         return;
       }
 
       const query = (searchInput.value || '').trim().toLowerCase();
       const pagesOnly = pagesOnlyToggle.checked;
+      const sortBy = sortSelect.value;
 
       const filtered = allRepos.filter((repo) => {
         if (!repo || typeof repo !== 'object') return false;
 
-        const hasPages = Boolean(repo.has_pages);
-        if (pagesOnly && !hasPages) return false;
+        const ownerKey = (repo.owner?.login || '').toLowerCase();
+        if (selectedAccount !== 'ALL' && ownerKey !== selectedAccount) return false;
 
+        const demoUrl = getDemoUrl(repo);
+        if (pagesOnly && !demoUrl) return false;
+
+        if (!query) return true;
         const name = (repo.name || '').toLowerCase();
         const desc = (repo.description || '').toLowerCase();
         const lang = (repo.language || '').toLowerCase();
-
-        return name.includes(query) || desc.includes(query) || lang.includes(query);
+        return name.includes(query) || desc.includes(query) || lang.includes(query) || ownerKey.includes(query);
       });
 
+      filtered.sort((a, b) => {
+        if (sortBy === 'name') {
+          return (a.name || '').localeCompare(b.name || '', 'id', { sensitivity: 'base' });
+        }
+        if (sortBy === 'stars') {
+          return (Number(b.stargazers_count) || 0) - (Number(a.stargazers_count) || 0);
+        }
+        return new Date(b.updated_at || 0) - new Date(a.updated_at || 0);
+      });
+
+      resultSummary.textContent = `Menampilkan ${filtered.length} proyek (dari ${allRepos.length} total repo)`;
+
       if (filtered.length === 0) {
-        projectContainer.innerHTML = '<div class="status-msg">Tidak ada proyek yang sesuai dengan filter pencarian.</div>';
+        projectContainer.innerHTML = '<div class="status-msg">Tidak ada proyek yang sesuai dengan filter saat ini.</div>';
         return;
       }
 
-      // Nomor urut 3D otomatis disesuaikan secara berurutan berdasarkan hasil filter aktif
-      const cardsHtml = filtered.map((repo, index) => {
-        const orderNumber = String(index + 1).padStart(2, '0');
-        const title = escapeHTML(repo.name || 'Untitled');
-        const description = escapeHTML(repo.description || 'Tidak ada deskripsi yang disediakan.');
-        const language = repo.language ? `<span class="tag">${escapeHTML(repo.language)}</span>` : '';
-        const repoUrl = escapeHTML(repo.html_url || '#');
+      const showOwnerBadge = loadedProfiles.length > 1;
 
-        let demoUrl = '';
-        if (repo.has_pages) {
-          demoUrl = `https://${currentUsername.toLowerCase()}.github.io/${repo.name}/`;
-        } else if (repo.homepage && typeof repo.homepage === 'string' && repo.homepage.startsWith('http')) {
-          demoUrl = repo.homepage;
-        }
+      projectContainer.innerHTML = filtered
+        .map((repo, index) => {
+          const orderNumber = String(index + 1).padStart(2, '0');
+          const title = escapeHTML(repo.name || 'Untitled');
+          const description = escapeHTML(repo.description || 'Tidak ada deskripsi yang disediakan.');
+          const language = repo.language ? `<span class="tag">${escapeHTML(repo.language)}</span>` : '';
+          const updatedLabel = formatDateID(repo.updated_at);
+          const updatedTag = updatedLabel ? `<span class="tag tag-muted">${escapeHTML(updatedLabel)}</span>` : '';
+          const repoUrl = safeHttpUrl(repo.html_url);
+          const demoUrl = getDemoUrl(repo);
 
-        const demoButton = demoUrl
-          ? `<a href="${escapeHTML(demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link btn-demo">Buka Demo</a>`
-          : '';
+          const ownerLogin = escapeHTML(repo.owner?.login || '');
+          const ownerAvatar = safeHttpUrl(repo.owner?.avatar_url);
+          const ownerBadge = showOwnerBadge && ownerLogin
+            ? `<div class="card-owner"><img src="${ownerAvatar}" alt="${ownerLogin}" loading="lazy" />@${ownerLogin}</div>`
+            : '';
 
-        return `
-          <article class="card">
-            <div class="badge-3d" title="Nomor Urut #${orderNumber}">#${orderNumber}</div>
-            <div class="card-header">
-              <h2 class="card-title">${title}</h2>
-            </div>
-            <p class="card-desc">${description}</p>
-            <div class="card-meta">
-              ${language}
-              <span class="tag">⭐ ${Number(repo.stargazers_count) || 0}</span>
-            </div>
-            <div class="card-actions">
-              ${demoButton}
-              <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-link btn-repo">Source Code</a>
-            </div>
-          </article>
-        `;
-      }).join('');
+          const demoButton = demoUrl
+            ? `<a href="${safeHttpUrl(demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-link btn-demo">Buka Demo</a>`
+            : '';
 
-      projectContainer.innerHTML = cardsHtml;
+          return `
+            <article class="card">
+              <div class="badge-3d" title="Nomor Urut #${orderNumber}">#${orderNumber}</div>
+              <div class="card-header">
+                ${ownerBadge}
+                <h3 class="card-title">${title}</h3>
+              </div>
+              <p class="card-desc">${description}</p>
+              <div class="card-meta">
+                ${language}
+                <span class="tag">⭐ ${Number(repo.stargazers_count) || 0}</span>
+                ${updatedTag}
+              </div>
+              <div class="card-actions">
+                ${demoButton}
+                <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" class="btn-link btn-repo">Source Code</a>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
     };
 
-    const fetchData = async (username) => {
-      if (!username || typeof username !== 'string') return;
+    const fetchSingleUser = async (username) => {
+      const encodedUser = encodeURIComponent(username);
+      const [profileRes, page1Res] = await Promise.all([
+        fetch(`https://api.github.com/users/${encodedUser}`),
+        fetch(`https://api.github.com/users/${encodedUser}/repos?per_page=100&sort=updated&page=1`)
+      ]);
 
-      currentUsername = username.trim();
-      localStorage.setItem('saved_github_user', currentUsername);
-      projectContainer.innerHTML = '<div class="status-msg">Memuat profil dan proyek dari GitHub...</div>';
+      if (!profileRes.ok || !page1Res.ok) {
+        if (profileRes.status === 404 || page1Res.status === 404) {
+          throw new Error(`Akun "${username}" tidak ditemukan.`);
+        }
+        if (profileRes.status === 403 || page1Res.status === 403) {
+          throw new Error(`Batas akses GitHub API (rate limit) habis saat memuat "${username}".`);
+        }
+        throw new Error(`Gagal memuat data untuk "${username}".`);
+      }
+
+      const [profile, page1Repos] = await Promise.all([profileRes.json(), page1Res.json()]);
+      let repos = Array.isArray(page1Repos) ? page1Repos : [];
+
+      // Muat halaman ke-2 otomatis jika akun memiliki lebih dari 100 repositori publik
+      if (profile.public_repos > 100 && repos.length === 100) {
+        const page2Res = await fetch(
+          `https://api.github.com/users/${encodedUser}/repos?per_page=100&sort=updated&page=2`
+        );
+        if (page2Res.ok) {
+          const page2Repos = await page2Res.json();
+          if (Array.isArray(page2Repos)) {
+            repos = repos.concat(page2Repos);
+          }
+        }
+      }
+
+      return { profile, repos };
+    };
+
+    const fetchAllUsers = async (usernames, forceRefresh = false) => {
+      const cleanUsers = parseUsernames(usernames);
+      if (!cleanUsers.length) return;
+
+      const requestId = ++activeRequestId;
+      loadedProfiles = [];
+      allRepos = [];
+      selectedAccount = 'ALL';
+      searchInput.value = '';
+      warningContainer.innerHTML = '';
+      accountPills.innerHTML = '';
+      resultSummary.textContent = '';
+
+      submitBtn.disabled = true;
+      refreshBtn.disabled = true;
+      projectContainer.innerHTML = `<div class="status-msg">Memuat profil dan proyek dari ${cleanUsers.length} akun GitHub...</div>`;
 
       try {
-        const encodedUser = encodeURIComponent(currentUsername);
-        const [profileRes, reposRes] = await Promise.all([
-          fetch(`https://api.github.com/users/${encodedUser}`),
-          fetch(`https://api.github.com/users/${encodedUser}/repos?per_page=100&sort=updated`)
-        ]);
+        const cached = !forceRefresh ? readCache(cleanUsers) : null;
 
-        if (!profileRes.ok || !reposRes.ok) {
-          if (profileRes.status === 404 || reposRes.status === 404) {
-            throw new Error(`Username GitHub "${currentUsername}" tidak ditemukan.`);
+        if (cached) {
+          loadedProfiles = cached.profiles;
+          allRepos = cached.repos;
+          if (cached.errors && cached.errors.length) {
+            warningContainer.innerHTML = `<div class="warning-banner">${cached.errors.map(escapeHTML).join('<br>')}</div>`;
           }
-          if (profileRes.status === 403 || reposRes.status === 403) {
-            throw new Error('Batas akses GitHub API (rate limit) habis. Silakan coba lagi nanti.');
-          }
-          throw new Error('Gagal memuat data dari GitHub API.');
+          renderProfiles();
+          renderAccountPills();
+          renderRepos();
+          return;
         }
 
-        const profileData = await profileRes.json();
-        const reposData = await reposRes.json();
+        const results = await Promise.allSettled(cleanUsers.map(fetchSingleUser));
+        if (requestId !== activeRequestId) return;
 
-        if (!Array.isArray(reposData)) {
-          throw new Error('Format repositori tidak valid.');
+        const profiles = [];
+        const repos = [];
+        const errors = [];
+
+        results.forEach((res) => {
+          if (res.status === 'fulfilled') {
+            profiles.push(res.value.profile);
+            repos.push(...res.value.repos);
+          } else {
+            errors.push(res.reason?.message || 'Gagal memuat salah satu akun.');
+          }
+        });
+
+        if (profiles.length === 0) {
+          profilesContainer.innerHTML = '';
+          projectContainer.innerHTML = `<div class="status-msg error">${errors.map(escapeHTML).join('<br>')}</div>`;
+          return;
         }
 
-        renderProfile(profileData);
-        allRepos = reposData;
+        loadedProfiles = profiles;
+        allRepos = repos;
+
+        writeCache(cleanUsers, { profiles, repos, errors });
+
+        if (errors.length) {
+          warningContainer.innerHTML = `<div class="warning-banner">${errors.map(escapeHTML).join('<br>')}</div>`;
+        }
+
+        renderProfiles();
+        renderAccountPills();
         renderRepos();
       } catch (err) {
-        profileContainer.innerHTML = '';
+        if (requestId !== activeRequestId) return;
+        loadedProfiles = [];
+        allRepos = [];
+        profilesContainer.innerHTML = '';
         projectContainer.innerHTML = `<div class="status-msg error">${escapeHTML(err.message || 'Terjadi kesalahan sistem.')}</div>`;
+      } finally {
+        if (requestId === activeRequestId) {
+          submitBtn.disabled = false;
+          refreshBtn.disabled = false;
+        }
       }
     };
 
+    const getInitialUsers = () => {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get('users');
+      if (fromUrl) {
+        const parsed = parseUsernames(fromUrl);
+        if (parsed.length) return parsed;
+      }
+      return parseUsernames(DEFAULT_USERS);
+    };
+
+    toggleAccountsBtn.addEventListener('click', () => {
+      const isHidden = userForm.classList.toggle('hidden');
+      toggleAccountsBtn.setAttribute('aria-expanded', String(!isHidden));
+      if (!isHidden) {
+        usernameInput.focus();
+      }
+    });
+
     userForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const user = usernameInput.value.trim();
-      if (user) {
-        fetchData(user);
+      const users = parseUsernames(usernameInput.value);
+      if (users.length) {
+        usernameInput.value = users.join(', ');
+        fetchAllUsers(users, false);
+      }
+    });
+
+    resetDefaultBtn.addEventListener('click', () => {
+      const defaults = parseUsernames(DEFAULT_USERS);
+      usernameInput.value = defaults.join(', ');
+      fetchAllUsers(defaults, false);
+    });
+
+    refreshBtn.addEventListener('click', () => {
+      const users = parseUsernames(usernameInput.value);
+      if (users.length) {
+        fetchAllUsers(users, true);
       }
     });
 
     searchInput.addEventListener('input', renderRepos);
-    pagesOnlyToggle.addEventListener('change', renderRepos);
+    sortSelect.addEventListener('change', renderRepos);
+    pagesOnlyToggle.addEventListener('change', () => {
+      renderAccountPills();
+      renderRepos();
+    });
 
     window.addEventListener('DOMContentLoaded', () => {
-      const savedUser = localStorage.getItem('saved_github_user');
-      if (savedUser) {
-        usernameInput.value = savedUser;
-        fetchData(savedUser);
-      }
+      const initialUsers = getInitialUsers();
+      usernameInput.value = initialUsers.join(', ');
+      fetchAllUsers(initialUsers, false);
     });
   </script>
 </body>
